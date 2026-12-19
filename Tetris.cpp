@@ -61,4 +61,24 @@ int main () {
   for (int x = 0; x < nFieldWidth; x++) // Board Boundary
     for (int y = 0; y < nFieldHeight; y++)
       pField[y*nFieldWidth + x] = (x == 0 || x == nFieldWidth - 1 || y == nFieldHeight - 1) ? 9 : 0;
+
+  wchar_t *screen = new wchar_t[nScreenWidth*nScreenHeight];
+  for (int i = 0; i < nScreenWidth*nScreenHeight; i++) screen[i] = L' ';
+  HANDLE hConsole = CreateConsoleScreenBuffer(GENERIC_READ | GENERIC_WRITE, 0, NULL, CONSOLE_TEXTMODE_BUFFER, NULL);
+  SetConsoleActiveScreenBuffer(hConsole);
+  DWORD dwBytesWritten = 0;
+
+  bool bGameOver = false;
+
+  while (!bGameOVer){
+
+  // Draw Field
+    for (int x = 0; x < nFieldWidth; x++)
+      for (int y = 0; y < nFieldHeight; y++)
+        screen[(y+2)*nScreenWidth + (x + 2)] = L" ABCDEFG=#"[pField[y*nFieldWidth + x]];
+  
+   WriteConsoleOutputCharacter(hConsole, screen, nScreenWidth * nScreenHeight, { 0,0 }, &dwBytesWritten);
+  }
+  
+  return 0;
 }
