@@ -3,7 +3,7 @@ using namespace std;
 
 #include <Windows.h>
 
-string tetromino[7];
+wstring tetromino[7];
 
 int nFieldWidth = 12;
 int nFieldHeight = 18;
