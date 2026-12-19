@@ -1,7 +1,25 @@
 #include <iostream>
 using namespace std;
 
+#include <Windows.h>
+
 string tetromino[7];
+
+int nFieldWidth = 12;
+int nFieldHeight = 18;
+unsigned char *pField = nullptr; //unsigned char
+// this is the playing field
+
+int Rotate(int px, int py, int r) {
+  switch (r % 4){
+    case 0: return py * 4 + px; // default rotate so 0 degrees
+    case 1: return 12 + py - (px * 4); // rotated 90 degrees
+    case 2: return 15 - (py * 4) - px; // rotated 180 degrees
+    case 3: return 3 - py + (px * 4); // rotated 270 degrees
+  }
+  return 0;
+  }
+}
 
 int main () {
   tetromino[0].append(L"..X.");
@@ -38,4 +56,9 @@ int main () {
   tetromino[6].append(L".XX.");
   tetromino[6].append(L".X..");
   tetromino[6].append(L"....");
+
+  pField = new unsigned char[nFieldWidth*nFieldHeight]; // Create play
+  for (int x = 0; x < nFieldWidth; x++) // Board Boundary
+    for (int y = 0; y < nFieldHeight; y++)
+      pField[y*nFieldWidth + x] = (x == 0 || x == nFieldWidth - 1 || y == nFieldHeight - 1) ? 9 : 0;
 }
